@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="ps-version" content="p2.11">
+<meta name="ps-version" content="p2.12">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PharmaScope Planning</title>
 <meta name="robots" content="noindex">
@@ -201,6 +201,64 @@ html,body{margin:0}
 .sol{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
 .lbl2.warn{color:#B45309;margin:4px 0}
 @media (max-width:380px){.soldes{grid-template-columns:1fr}}
+
+/* ===== Relevé d'heures mensuel imprimable (01/12/2026) ===== */
+#releveDoc{display:none}
+@media print{
+  body[data-print="releve"]>*:not(#releveDoc){display:none!important}
+  body[data-print="releve"]{background:#fff!important}
+  body[data-print="releve"] #releveDoc{display:block}
+  @page rvpaysage{size:A4 landscape;margin:9mm 10mm}
+  @page rvportrait{size:A4 portrait;margin:10mm 11mm}
+}
+#releveDoc{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1C2B30;font-size:10.5px;line-height:1.35;background:#fff}
+.rv-page{break-after:page;page-break-after:always;position:relative}
+.rv-page:last-child{break-after:auto;page-break-after:auto}
+.rv-land{page:rvpaysage}.rv-port{page:rvportrait}
+.rv-bar{height:5px;border-radius:3px;background:linear-gradient(90deg,#0E7C66 0%,#12B764 38%,#1DD3E0 70%,#0070BB 100%);margin-bottom:10px}
+.rv-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin-bottom:10px}
+.rv-head .ph{height:46px}.rv-head .tt{text-align:center}
+.rv-head h1{font-size:19px;margin:0;letter-spacing:.2px;color:#10332B}
+.rv-head .per{font-size:11.5px;color:#4C5E63;margin-top:2px}
+.rv-head .ps{display:flex;align-items:center;gap:7px;justify-content:flex-end}
+.rv-head .ps img{width:34px;height:34px;border-radius:9px}
+.rv-head .ps b{display:block;font-size:11.5px;color:#0E7C66;line-height:1.1}.rv-head .ps span{font-size:9px;color:#6B7B80}
+.rv-prev{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:99px;background:#FFF1D6;color:#8A5200;font-weight:700;font-size:9.5px;letter-spacing:.3px}
+.rv-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:7px;margin:8px 0 10px}
+.rv-kpi{border:1px solid #E1E8EA;border-left:4px solid var(--k,#0E7C66);border-radius:8px;padding:6px 8px;background:#FAFCFC}
+.rv-kpi .v{font-size:15px;font-weight:800;color:#10332B;font-variant-numeric:tabular-nums}.rv-kpi .l{font-size:9px;color:#5C6E73;text-transform:uppercase;letter-spacing:.35px;margin-top:1px}
+table.rv{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+table.rv th{background:#0E7C66;color:#fff;font-weight:700;font-size:9px;text-transform:uppercase;letter-spacing:.3px;padding:6px 5px;text-align:center;vertical-align:bottom}
+table.rv th:first-child{text-align:left;border-top-left-radius:7px}table.rv th:last-child{border-top-right-radius:7px}
+table.rv td{padding:5px 5px;border-bottom:1px solid #E6ECEE;text-align:center;vertical-align:middle}
+table.rv td:first-child{text-align:left}
+table.rv tbody tr:nth-child(even) td{background:#F6F9F9}
+table.rv tr.tot td{background:#E4F3EE!important;font-weight:800;border-top:2px solid #0E7C66;border-bottom:0}
+.rv-who{display:flex;align-items:center;gap:7px}.rv-who i{width:9px;height:26px;border-radius:3px;background:var(--pc);flex:0 0 auto}
+.rv-who b{display:block;font-size:11px}.rv-who span{font-size:9px;color:#6B7B80}
+.rv-chip{display:inline-block;padding:2px 7px;border-radius:99px;font-weight:700;font-size:9.5px;white-space:nowrap}
+.rv-chip small{font-weight:500;opacity:.85;margin-left:3px}
+.rv-z{color:#B8C3C6}
+.rv-pos{color:#1F7A45;font-weight:700}.rv-neg{color:#B3261E;font-weight:700}
+.rv-legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:9px;align-items:center;font-size:9px;color:#5C6E73}
+.rv-notes{margin-top:7px;font-size:8.6px;color:#6B7B80;line-height:1.4}
+.rv-foot{margin-top:10px;padding-top:6px;border-top:1px solid #E1E8EA;display:flex;justify-content:space-between;gap:10px;font-size:8.6px;color:#7A898D}
+.rv-person{display:flex;align-items:center;gap:10px;border-radius:10px;padding:8px 12px;background:linear-gradient(90deg,var(--pcb) 0%,#fff 85%);border-left:6px solid var(--pc);margin-bottom:8px}
+.rv-person .av2{width:34px;height:34px;border-radius:50%;background:var(--pc);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center}
+.rv-person b{font-size:15px;color:#10332B}.rv-person span{display:block;font-size:10px;color:#4C5E63}
+table.rv.days td{padding:3.4px 6px;font-size:10px}
+table.rv.days tr.mon td{border-top:2px solid #C9D6D9}
+table.rv.days tr.fer td{background:#EEF4FB!important}
+table.rv.days tr.abs td.hh{color:#9AA7AA}
+table.rv.days td.hr{text-align:left;color:#33464B}
+table.rv.days td.mo{text-align:left}
+table.rv.days .cm{font-style:italic;color:#6B7B80;margin-left:5px}
+.rv-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:9px;align-items:start}
+.rv-box{border:1px solid #E1E8EA;border-radius:9px;padding:7px 9px}.rv-box h3{margin:0 0 4px;font-size:10px;text-transform:uppercase;letter-spacing:.35px;color:#0E7C66}
+.rv-sign{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.rv-sign div{border:1px dashed #AEBCBF;border-radius:9px;height:62px;padding:6px 9px;font-size:9.5px;color:#5C6E73}
+.t-ferie{color:#2F5E8C;background:#E3EEFB}
+
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .top>div:last-child,.tabs,.viewbar,.wknav .iconbtn,#todayBtn,#printBtn,.legend2,.note,#layer,.toast,.saving,.banner{display:none!important}
@@ -653,7 +711,7 @@ table.bil{min-width:980px}
     </div>
     <div class="months" id="months"></div>
     <div id="bilanBox">
-      <div class="h2row" style="margin-top:4px"><h2 id="bilanTitle">Bilan de fin de mois</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bilanCsv">Exporter pour Excel</button><button class="btn" id="bilanPrint">Imprimer</button></div></div>
+      <div class="h2row" style="margin-top:4px"><h2 id="bilanTitle">Bilan de fin de mois</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bilanCsv">Exporter pour Excel</button><button class="btn" id="bilanPrint">Relevé d'heures (PDF)</button></div></div>
       <div class="card gridbox"><table class="hrs bil" id="bilan"></table></div>
       <p class="note" id="bilanNote"></p>
     </div>
@@ -2212,6 +2270,79 @@ function bilanCsv(){
   toast("Bilan de "+MOISL[+ym.slice(5)-1].toLowerCase()+" exporté (fichier lisible dans Excel)");
   return L;
 }
+
+/* ===== Relevé d'heures mensuel : document imprimable (récapitulatif équipe + relevés individuels) ===== */
+var RV_JC=["lun.","mar.","mer.","jeu.","ven.","sam.","dim."];
+function rvChip(t,txt,sub){return "<span class='rv-chip t-"+t+"'>"+txt+(sub?"<small>"+sub+"</small>":"")+"</span>";}
+function rvHead(ym,sub){var mName=MOISL[+ym.slice(5)-1]+" "+ym.slice(0,4),last=monthEnd(ym),done=last<tIso;
+  return "<div class='rv-bar'></div><div class='rv-head'><img class='ph' src='logo-pharmacie.png' alt='Pharmacie de Veyrier-du-Lac'>"+
+    "<div class='tt'><h1>Relevé d'heures mensuel · "+esc(mName)+"</h1><div class='per'>"+(sub?esc(sub)+" · ":"")+"du 1<sup>er</sup> au "+(+last.slice(8))+" "+MOISL[+ym.slice(5)-1].toLowerCase()+" "+ym.slice(0,4)+"</div>"+
+    (done?"":"<span class='rv-prev'>MOIS EN COURS OU À VENIR · PRÉVISIONNEL</span>")+"</div>"+
+    "<div class='ps'><img src='icon-planning-192.png' alt=''><div><b>PharmaScope</b><b>Planning</b><span>relevé automatique</span></div></div></div>";}
+function rvFoot(){var me=ME();return "<div class='rv-foot'><span>Pharmacie de Veyrier-du-Lac · 40 rue de la Voûte · 74290 Veyrier-du-Lac</span><span>Édité le "+dFr(tIso)+(me?" par "+esc(me.name):"")+" avec PharmaScope Planning</span></div>";}
+function rvG(x,t){return x[0]?rvChip(t,x[0]+" j",hm(x[1])):"<span class='rv-z'>–</span>";}
+function rvTeam(ym,rows){
+  var tot={w:0,d:0,cp:0,cex:0,mal:0,g:0,f:0};
+  rows.forEach(function(o){var r=o.r;tot.w+=r.worked;tot.d+=r.days;tot.cp+=r.cpJ||r.g.cp[0];tot.cex+=r.g.cex[0];tot.mal+=r.g.maladie[0];tot.g+=monthGardes(o.p.id,ym);tot.f+=r.ferie;});
+  var k=function(v,l,c){return "<div class='rv-kpi' style='--k:"+c+"'><div class='v'>"+v+"</div><div class='l'>"+l+"</div></div>";};
+  var h="<section class='rv-page rv-land'>"+rvHead(ym,"Récapitulatif de l'équipe")+
+    "<div class='rv-kpis'>"+k(hm(tot.w),"Heures travaillées","#0E7C66")+k(tot.d,"Journées travaillées","#12B764")+k(jj(tot.cp),"Congés payés","#2F6FC0")+k(tot.cex+" j","Congés exceptionnels","#0E7C86")+k(tot.mal+" j","Maladie, accident","#7A4FB8")+k(hm(tot.g),"Heures de garde","#0070BB")+k(hm(tot.f),"Fériés","#5F6B70")+"</div>"+
+    "<table class='rv'><thead><tr><th>Collaborateur</th><th>Jours<br>travaillés</th><th>Heures<br>travaillées</th><th>Congés<br>payés</th><th>Congés<br>exceptionnels</th><th>Maladie,<br>accident</th><th>Récup /<br>échanges</th><th>Autres<br>absences</th><th>Fériés</th><th>Gardes</th><th>Écart<br>du mois</th><th>Solde d'heures<br>fin de mois</th><th>Congés restants<br>fin de mois</th></tr></thead><tbody>";
+  rows.forEach(function(o){var p=o.p,r=o.r,sal=p.status==="salarie",g=monthGardes(p.id,ym),z="<span class='rv-z'>–</span>";
+    h+="<tr><td><div class='rv-who' style='--pc:"+p.color+"'><i></i><div><b>"+esc(p.name)+"</b><span>"+esc(p.role||"")+" · "+(sal?"contrat "+hm(p.contract)+"/sem.":(p.status==="facture"?"à facturer":STATUS[p.status]))+"</span></div></div></td>"+
+      "<td>"+(r.days||z)+"</td><td><b>"+hm(r.worked)+"</b></td>"+
+      "<td>"+(r.cpJ?rvChip("cp",jj(r.cpJ),hm(r.g.cp[1])):rvG(r.g.cp,"cp"))+"</td><td>"+rvG(r.g.cex,"cex")+"</td><td>"+rvG(r.g.maladie,"maladie")+"</td><td>"+(r.g.recup[0]?rvChip("recup",hm(r.g.recup[1])):z)+"</td><td>"+(r.g.autre[0]?rvChip("other",hm(r.g.autre[1])):z)+"</td>"+
+      "<td>"+(r.ferie?rvChip("ferie",hm(r.ferie)):z)+"</td><td>"+(g?hm(g):z)+"</td>"+
+      ((sal||p.status==="facture")?"<td class='"+(r.ecart>0?"rv-pos":(r.ecart<0?"rv-neg":""))+"'>"+(r.ecart?sg(r.ecart):"0h")+"</td>":"<td>"+z+"</td>")+
+      (sal?"<td class='"+(r.solde==null?"":(r.solde>=0?"rv-pos":"rv-neg"))+"'>"+(r.solde==null?"–":sg(r.solde))+"</td><td><b>"+(r.cpRest==null?"–":jj(r.cpRest))+"</b></td>":"<td>"+z+"</td><td>"+z+"</td>")+"</tr>";});
+  h+="<tr class='tot'><td>Total équipe</td><td>"+tot.d+"</td><td>"+hm(tot.w)+"</td><td>"+jj(tot.cp)+"</td><td>"+(tot.cex||"–")+(tot.cex?" j":"")+"</td><td>"+(tot.mal||"–")+(tot.mal?" j":"")+"</td><td></td><td></td><td>"+(tot.f?hm(tot.f):"–")+"</td><td>"+(tot.g?hm(tot.g):"–")+"</td><td colspan='3'></td></tr></tbody></table>";
+  h+="<div class='rv-legend'><b>Légende</b>"+rvChip("cp","Congés payés")+rvChip("cex","Congé exceptionnel")+rvChip("maladie","Maladie, accident")+rvChip("recup","Récup / échange")+rvChip("other","Autre absence")+rvChip("ferie","Férié")+"<span class='rv-pos'>+ heures en plus</span><span class='rv-neg'>− heures en moins</span></div>";
+  h+="<div class='rv-notes'>Heures travaillées : horaires prévus au planning (trame + changements). Congés payés décomptés en jours "+(S.cpMode==="poses"?"posés au planning":"ouvrables, du premier jour d'absence à la veille du retour (lundi-samedi, fériés exclus)")+". Écart du mois : heures en plus ou en moins par rapport à la trame, plus l'écart trame / contrat. Gardes : créneaux de garde commencés dans le mois, en plus des heures travaillées.</div>";
+  return h+rvFoot()+"</section>";
+}
+function rvPerson(ym,o){
+  var p=o.p,r=o.r,sal=p.status==="salarie",last=monthEnd(ym),rows="",tw=0,te=0,ab={},plus=0,moins=0;
+  for(var d=dParse(ym+"-01");dIso(d)<=last;d=dAdd(d,1)){var ds=dIso(d),wd=wdOf(d);if(wd>5)continue;
+    var inf=dayInfo(p.id,ds),fer=!!FERIES[ds],w=dur(inf.act),e=dur(inf.exp);tw+=w;te+=e;
+    if(!w&&!e&&!fer&&!inf.t)continue;
+    if(!w&&inf.t&&e){ab[inf.t]=(ab[inf.t]||0)+e;}else if(w&&e){if(w>e)plus+=w-e;else moins+=e-w;}else if(w&&!e)plus+=w;
+    var mo="";if(inf.t)mo=rvChip(inf.t,tLab(inf));else if(fer&&!w)mo=rvChip("ferie","Férié");
+    var cm=cLab(inf);
+    rows+="<tr class='"+(wd===0?"mon ":"")+(fer?"fer ":"")+(!w?"abs":"")+"'><td><b>"+RV_JC[wd]+"</b> "+ds.slice(8)+"/"+ds.slice(5,7)+"</td><td class='hr'>"+(w?blTxt(inf.act):"<span class='rv-z'>—</span>")+"</td><td class='hh'><b>"+(w?hm(w):"–")+"</b></td><td class='hh'>"+(e?hm(e):"–")+"</td><td class='mo'>"+mo+(cm?"<span class='cm'>"+esc(cm)+"</span>":"")+"</td></tr>";}
+  if(!rows)rows="<tr><td colspan='5' class='rv-z'>Aucune journée au planning ce mois-ci.</td></tr>";
+  var gl=servicesRetenus().filter(function(g){return g.p===p.id&&pLoc(g.debut).ds.slice(0,7)===ym;}).sort(function(a,b){return a.debut<b.debut?-1:1;});
+  var k=function(v,l,c){return "<div class='rv-kpi' style='--k:"+c+"'><div class='v'>"+v+"</div><div class='l'>"+l+"</div></div>";};
+  var pcb=p.color+"33";
+  var h="<section class='rv-page rv-port'>"+rvHead(ym,"Relevé individuel")+
+    "<div class='rv-person' style='--pc:"+p.color+";--pcb:"+pcb+"'><div class='av2'>"+esc(p.name.charAt(0))+"</div><div><b>"+esc(p.name)+"</b><span>"+esc(p.role||"")+" · "+esc(STATUS[p.status]||"")+(sal&&p.contract?" · contrat "+hm(p.contract)+" par semaine":"")+"</span></div></div>"+
+    "<div class='rv-kpis'>"+k(hm(r.worked),"Heures travaillées","#0E7C66")+k(r.days,"Journées travaillées","#12B764")+k(r.cpJ?jj(r.cpJ):(r.g.cp[0]+" j"),"Congés payés","#2F6FC0")+
+      (r.g.cex[0]?k(r.g.cex[0]+" j","Congés exceptionnels","#0E7C86"):"")+(r.g.maladie[0]?k(r.g.maladie[0]+" j","Maladie, accident","#7A4FB8"):"")+(gl.length?k(hm(monthGardes(p.id,ym)),"Heures de garde","#0070BB"):"")+
+      ((sal||p.status==="facture")?k("<span class='"+(r.ecart>0?"rv-pos":(r.ecart<0?"rv-neg":""))+"'>"+(r.ecart?sg(r.ecart):"0h")+"</span>","Écart du mois","#A55F00"):"")+
+      (sal?k("<span class='"+(r.solde==null?"":(r.solde>=0?"rv-pos":"rv-neg"))+"'>"+(r.solde==null?"–":sg(r.solde))+"</span>","Solde d'heures fin de mois","#1F7A45")+k(r.cpRest==null?"–":jj(r.cpRest),"Congés restants","#2F6FC0"):"")+"</div>"+
+    "<table class='rv days'><thead><tr><th>Jour</th><th style='text-align:left'>Horaires travaillés</th><th>Heures</th><th>Prévu<br>(trame)</th><th style='text-align:left'>Motif · remarque</th></tr></thead><tbody>"+rows+
+    "<tr class='tot'><td>Total du mois</td><td></td><td>"+hm(tw)+"</td><td>"+hm(te)+"</td><td style='text-align:left'>"+(Object.keys(ab).map(function(t){return rvChip(t,TYPES[t].s+" "+hm(ab[t]));}).join(" ")+(plus?" <span class='rv-pos'>+"+hm(plus).replace("−","")+" en plus</span>":"")+(moins?" <span class='rv-neg'>−"+hm(moins)+" en moins</span>":"")||"conforme au prévu")+"</td></tr></tbody></table>";
+  if(gl.length){h+="<div class='rv-box' style='margin-top:9px'><h3>Gardes du mois</h3>"+gl.map(function(g){var a=pLoc(g.debut),b=pLoc(g.fin);return "<div>"+dLong(a.ds)+" · "+hm(a.m)+" → "+(b.ds!==a.ds?dShort(dParse(b.ds))+" ":"")+hm(b.m)+" · <b>"+hm(gDur(g))+"</b></div>";}).join("")+"</div>";}
+  if(p.status!=="titulaire")h+="<div class='rv-sign'><div>Le collaborateur · date et signature</div><div>L'employeur · Pharmacie de Veyrier-du-Lac</div></div>";
+  return h+rvFoot()+"</section>";
+}
+function printReleve(ym,mode,who){
+  var rows=bilanRows(ym),h="";
+  if(mode!=="indiv")h+=rvTeam(ym,rows);
+  if(mode!=="team")rows.forEach(function(o){if(who&&who!=="all"&&o.p.id!==who)return;h+=rvPerson(ym,o);});
+  var doc=document.getElementById("releveDoc");doc.innerHTML=h;
+  var imgs=[].slice.call(doc.querySelectorAll("img")),n=imgs.length,go=function(){printOnly("releve");};
+  if(!n)return go();var left=n,t=setTimeout(go,1500);imgs.forEach(function(im){var f=function(){if(--left===0){clearTimeout(t);go();}};if(im.complete)f();else{im.onload=f;im.onerror=f;}});
+}
+function openReleve(){
+  var ym=S.month,rows=bilanRows(ym),mode=["both"],who=["all"];
+  var c=el("div","","<h2>Relevé d'heures · "+MOISL[+ym.slice(5)-1]+" "+ym.slice(0,4)+"</h2><div class='sub'>Document à imprimer ou à enregistrer en PDF (choisissez « Enregistrer en PDF » dans la fenêtre d'impression).</div>");
+  var a=el("div",{class:"sec"},"<div class='lbl'>Contenu</div>");a.appendChild(radio(["both","team","indiv"],["Récapitulatif de l'équipe + relevés individuels","Récapitulatif de l'équipe (1 page)","Relevés individuels (1 page par personne)"],mode,upd));c.appendChild(a);
+  var b=el("div",{class:"sec"},"<div class='lbl'>Relevés individuels de</div>");b.appendChild(radio(["all"].concat(rows.map(function(o){return o.p.id;})),["Toute l'équipe"].concat(rows.map(function(o){return esc(o.p.name);})),who,function(){}));c.appendChild(b);
+  var row=el("div",{class:"row"}),ok=el("button",{class:"btn primary"},"Imprimer / PDF");row.appendChild(el("button",{class:"btn",onclick:closeSheet},"Fermer"));row.appendChild(ok);c.appendChild(row);
+  function upd(){b.hidden=mode[0]==="team";}
+  ok.addEventListener("click",function(){closeSheet();setTimeout(function(){printReleve(ym,mode[0],who[0]);},120);});
+  upd();sheet(c);
+}
 function printOnly(what){document.body.setAttribute("data-print",what);var done=function(){document.body.removeAttribute("data-print");window.removeEventListener("afterprint",done);};window.addEventListener("afterprint",done);setTimeout(function(){window.print();},80);}
 
 /* ===================== Vacances scolaires : calendrier officiel (education.gouv.fr, service-public.fr F31952) =====================
@@ -2804,7 +2935,7 @@ document.getElementById("xchBtn").addEventListener("click",function(){openSwapDi
 document.getElementById("absBtn").addEventListener("click",function(){openAbsence(null,dIso(dAdd(dParse(S.wk),S.pview==="day"?S.pday:0)));});
 document.getElementById("newAbs").addEventListener("click",function(){openAbsence(S.congWho||null,null);});
 document.getElementById("congPrint").addEventListener("click",function(){printOnly("cong");});
-document.getElementById("bilanPrint").addEventListener("click",function(){printOnly("bilan");});
+document.getElementById("bilanPrint").addEventListener("click",openReleve);
 document.getElementById("bilanCsv").addEventListener("click",bilanCsv);
 document.getElementById("gAdd").addEventListener("click",openGarde);
 /* Aide à l'installation : seulement sur iPhone / iPad, dans Safari, tant que l'appli n'est pas sur l'écran d'accueil */
@@ -3039,5 +3170,6 @@ else sb.auth.getSession().then(function(r){if(r.data&&r.data.session)startApp();
 })();
 </script>
 
+<div id="releveDoc" aria-hidden="true"></div>
 </body>
 </html>
