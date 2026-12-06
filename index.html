@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="ps-version" content="v9.99">
+<meta name="ps-version" content="v9.100">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PharmaScope - Pharmacie de Veyrier-du-Lac</title>
 <meta name="theme-color" content="#059669">
@@ -224,13 +224,17 @@ w.document.close()}
    Jours feries : les 11 fetes legales du Code du travail (art. L3133-1),
    dont lundi de Paques, Ascension et lundi de Pentecote calcules depuis Paques. */
 var DELAI_LIVRAISON_OUVRES=5;var DUREE_RETRAIT_JOURS=14;
+/* v9.100 : labos livres plus vite (Boiron : repartiteur propre, livre par la CERP en 24 h chaque apres-midi sauf le samedi).
+   Nom exact du fournisseur (BOIRON CONSEIL et BOIRON HOMEOPATHIE ne sont pas concernes). */
+var DELAI_LIVRAISON_LABO={"BOIRON":1};
+function delaiLivraisonLabo(lab){var u=String(lab||"").toUpperCase().trim();return DELAI_LIVRAISON_LABO.hasOwnProperty(u)?DELAI_LIVRAISON_LABO[u]:DELAI_LIVRAISON_OUVRES}
 function paquesIso(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),j=((h+l-7*m+114)%31)+1;return y+"-"+("0"+mo).slice(-2)+"-"+("0"+j).slice(-2)}
 var _feriesC={};
 function feriesFR(y){if(_feriesC[y])return _feriesC[y];var o={};["01-01","05-01","05-08","07-14","08-15","11-01","11-11","12-25"].forEach(function(md){o[y+"-"+md]=1});var p=paquesIso(y);[1,39,50].forEach(function(n){o[isoAjoute(p,n)]=1});_feriesC[y]=o;return o}
 function estJourOuvre(d){var j=d.getDay();if(j===0||j===6)return false;return !feriesFR(d.getFullYear())[isoLocal(d)]}
 function finDelaiOuvre(dateIso,n){var d=new Date(dateIso+"T12:00:00");if(isNaN(d.getTime()))return null;var k=0,garde=0;while(k<n&&garde<60){d.setDate(d.getDate()+1);garde++;if(estJourOuvre(d))k++}return isoLocal(d)}
-function passeActif(dateIso){
-if(!dateIso)return false;var f=finDelaiOuvre(dateIso,DELAI_LIVRAISON_OUVRES);if(!f)return true;
+function passeActif(dateIso,lab){
+if(!dateIso)return false;var f=finDelaiOuvre(dateIso,delaiLivraisonLabo(lab));if(!f)return true;
 return aujIso()<=f}
 var CMD_RET={v:{}};
 function retireInfo(e){if(!e)return null;if(e===true)return{d:aujIso(),crit:[]};if(typeof e==="string")return{d:e,crit:[]};if(typeof e==="object"&&e.d)return{d:e.d,crit:Array.isArray(e.crit)?e.crit:[]};return null}
@@ -250,7 +254,7 @@ function compteCritiques(pd,passed,hidden){
 var c=commandesDe(pd);var hs={};(hidden||[]).forEach(function(k){hs[k]=1});var n=0;
 Object.keys(c).forEach(function(sup){
 if(estSupRx(pd,sup))return;
-if(passed&&passeActif(passed[sup]))return;
+if(passed&&passeActif(passed[sup],sup))return;
 var cr=(c[sup].p||[]).filter(function(q){return q.u==="critique"&&!hs[sup+"||"+q.n]}).map(function(q){return q.n});if(cr.length&&!retireActif(CMD_RET.v[sup],cr))n++}); return n}
 /* Totaux de la pharmacie sur les 12 derniers mois complets, depuis les ventes */
 function moisN1Ok(pd,i,j){if(j===undefined||j===null||!pd.F)return false;var f=pd.F[pd.M[i]],f1=pd.F[pd.M[j]];
@@ -1857,7 +1861,7 @@ return JSON.parse(new TextDecoder().decode(merged));
 
 var LOGO_URI="data:image/jpeg;base64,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";
 function logoImg(t){return React.createElement("img",{src:LOGO_URI,alt:"PharmaScope",width:t,height:t,style:{width:t,height:t,borderRadius:Math.round(t*0.22),display:"inline-block",flexShrink:0,verticalAlign:"middle"}})}
-var APP_VERSION=(document.querySelector('meta[name="ps-version"]')||{}).content||"v9.99";var DATA_DATE="06/03/2026";
+var APP_VERSION=(document.querySelector('meta[name="ps-version"]')||{}).content||"v9.100";var DATA_DATE="06/03/2026";
 /* ===== NAV ITEMS ===== */
 /* v8.81 : 4e onglet de la barre du bas = l'ecran que vous ouvrez le plus souvent
    (150 dernieres visites, memorisees sur cet appareil). Calcule a l'ouverture de l'appli
@@ -6592,7 +6596,7 @@ var objM=o.caObj&&o.caObj[cleObjMarge(mk)]>0?o.caObj[cleObjMarge(mk)]:null;if(ty
 var al=[];try{al=alertesVisibles(pd,o.ign||{}).slice(0,5).map(function(a){return{produit:a.n,type:AL_TYPES[a.type].lib,detail:phraseAlerte(a),enjeu_mois:a.enjeu>0?Math.round(a.enjeu):null}})}catch(e){}
 /* commandes urgentes (rupture sous 2 semaines) */
 var cmd=[];try{var cs=commandesDe(pd);var hs={};(o.cmdHidden||[]).forEach(function(k2){hs[k2]=1});
-Object.keys(cs).forEach(function(sup){if(estSupRx(pd,sup))return;if(o.cmdPassed&&passeActif(o.cmdPassed[sup]))return;
+Object.keys(cs).forEach(function(sup){if(estSupRx(pd,sup))return;if(o.cmdPassed&&passeActif(o.cmdPassed[sup],sup))return;
 var crB=(cs[sup].p||[]).filter(function(p){return p.u==="critique"&&!hs[sup+"||"+p.n]}).map(function(p){return p.n});var n=crB.length;if(n&&!retireActif(CMD_RET.v[sup],crB))cmd.push({fournisseur:sup,produits:n})});
 cmd.sort(function(a,b){return b.produits-a.produits})}catch(e){}
 /* vaccins de la semaine */
@@ -9067,7 +9071,7 @@ if(!cmdSource||!Object.keys(cmdSource).length)return React.createElement("div",{
 var cmdHidden=props.cmdHidden||[];var setCmdHidden=props.setCmdHidden;
 var cmdPassed=props.cmdPassed||{};var setCmdPassed=props.setCmdPassed;
 function markPassed(lab){if(!setCmdPassed)return;var o={};Object.keys(cmdPassed).forEach(function(k){o[k]=cmdPassed[k]});o[lab]=aujIso();setCmdPassed(o)}
-var passesListe=Object.keys(cmdPassed).filter(function(k){return passeActif(cmdPassed[k])}).sort();
+var passesListe=Object.keys(cmdPassed).filter(function(k){return passeActif(cmdPassed[k],k)}).sort();
 function unmarkPassed(lab){if(!setCmdPassed)return;var o={};Object.keys(cmdPassed).forEach(function(k){if(k!==lab)o[k]=cmdPassed[k]});setCmdPassed(o)}
 function hideProd(lab,pn){if(setCmdHidden)setCmdHidden(cmdHidden.concat([lab+"||"+pn]))}
 function unhideProd(key){if(setCmdHidden)setCmdHidden(cmdHidden.filter(function(k){return k!==key}))}
@@ -9099,13 +9103,13 @@ attention:{bg:"var(--blue-bg)",c:"var(--blue)",label:"\ud83d\udccc ATTENTION",ic
 commandes.forEach(function(c){var e=cmdRetires[c.lab];c.revenu=retireEnCours(e)?retireNouveauxCrit(e,critNomsDe(c)):null;if(c.revenu&&!c.revenu.length)c.revenu=null});
 var retiresListe=Object.keys(cmdRetires).filter(function(k){return retireEnCours(cmdRetires[k])}).sort();
 var filtered=commandes.filter(function(c){
-if(passeActif(cmdPassed[c.lab]))return false;
+if(passeActif(cmdPassed[c.lab],c.lab))return false;
 if(retireActif(cmdRetires[c.lab],critNomsDe(c)))return false;
 if(search&&c.lab.toLowerCase().indexOf(search.toLowerCase())<0)return false;
 if(filter!=="all"&&c.urgency!==filter)return false;return true});
 
 var counts={critique:0,urgent:0,attention:0};
-commandes.forEach(function(c){if(!retireActif(cmdRetires[c.lab],critNomsDe(c))&&!passeActif(cmdPassed[c.lab]))counts[c.urgency]=(counts[c.urgency]||0)+1});
+commandes.forEach(function(c){if(!retireActif(cmdRetires[c.lab],critNomsDe(c))&&!passeActif(cmdPassed[c.lab],c.lab))counts[c.urgency]=(counts[c.urgency]||0)+1});
 var totalValue=filtered.reduce(function(s,c){return s+c.estimatedValue},0);
 var totalProducts=filtered.reduce(function(s,c){return s+c.products.length},0);
 
@@ -9217,7 +9221,7 @@ passesListe.map(function(lab){
 return React.createElement("div",{key:lab,style:{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,fontSize:12,padding:"5px 0",borderBottom:"1px solid var(--border)"}},
 React.createElement("span",null,
 React.createElement("b",null,lab),
-React.createElement("span",{style:{color:"var(--text3)"}}," \u2014 pass\u00e9e le "+jjmm(cmdPassed[lab])+" \u00b7 masqu\u00e9e jusqu\u2019au "+jjmm(finDelaiOuvre(cmdPassed[lab],DELAI_LIVRAISON_OUVRES))+" inclus")),
+React.createElement("span",{style:{color:"var(--text3)"}}," \u2014 pass\u00e9e le "+jjmm(cmdPassed[lab])+" \u00b7 masqu\u00e9e jusqu\u2019au "+jjmm(finDelaiOuvre(cmdPassed[lab],delaiLivraisonLabo(lab)))+" inclus")),
 React.createElement("button",{onClick:function(){unmarkPassed(lab)},style:{fontSize:12,color:"var(--orange)",textDecoration:"underline",flexShrink:0}},"annuler"))}))):null,
 retiresListe.length?React.createElement("div",{style:{marginTop:16,background:"var(--bg2)",borderRadius:10,padding:12,border:"1px solid var(--border)"}},
 React.createElement("div",{style:{fontSize:13,fontWeight:700,marginBottom:4}},"\u23f8 "+retiresListe.length+" proposition(s) retir\u00e9e(s)"),
@@ -11787,7 +11791,7 @@ function pushNomAppareil(){var u=navigator.userAgent;var t=/iPhone/.test(u)?"iPh
 var n=(window.PS_AUTH_NOM||"");return t+(n?" de "+n:"")}
 /* commandes critiques : liste des labos (meme regle que la pastille du menu) */
 function listeCritiques(pd,passed,hidden){var c=commandesDe(pd);var hs={};(hidden||[]).forEach(function(k){hs[k]=1});var out=[];
-Object.keys(c).forEach(function(sup){if(estSupRx(pd,sup))return;if(passed&&passeActif(passed[sup]))return;
+Object.keys(c).forEach(function(sup){if(estSupRx(pd,sup))return;if(passed&&passeActif(passed[sup],sup))return;
 var cr=(c[sup].p||[]).filter(function(q){return q.u==="critique"&&!hs[sup+"||"+q.n]}).map(function(q){return q.n});if(cr.length&&!retireActif(CMD_RET.v[sup],cr))out.push(sup)});return out}
 /* appele par l'appli (titulaire) apres chaque nouvel import : previent des NOUVEAUX labos critiques
    (un labo deja signale n'est pas renvoye avant 5 jours) */
