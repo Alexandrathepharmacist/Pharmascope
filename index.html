@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="ps-version" content="v9.100">
+<meta name="ps-version" content="v10.00">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PharmaScope - Pharmacie de Veyrier-du-Lac</title>
 <meta name="theme-color" content="#059669">
@@ -84,6 +84,15 @@ button{transition:transform .08s ease,opacity .15s ease,background-color .15s ea
 button:active:not(:disabled){transform:scale(.97)}
 button:disabled{opacity:.5;cursor:default}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ===== v10.00 : carrousel (glisser du doigt, points pleins / vides) ===== */
+.ps-car{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;margin:-6px 0 -18px;padding:6px 0 18px}
+.ps-car-dessous{margin:-6px 0 0;padding:6px 0}
+.ps-car::-webkit-scrollbar{display:none}
+.ps-car-sl{flex:0 0 100%;min-width:0;display:flex;scroll-snap-align:start;scroll-snap-stop:always}
+.ps-car-un{display:flex;margin-bottom:14px;min-width:0}
+.ps-car-sl>*,.ps-car-un>*{flex:1 1 auto;min-width:0}
+.ps-car-fl{display:none}
+@media (hover:hover) and (pointer:fine){.ps-car-fl{display:inline-flex}}
 @media (prefers-reduced-motion:reduce){button{transition:none}button:active:not(:disabled){transform:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -1861,7 +1870,7 @@ return JSON.parse(new TextDecoder().decode(merged));
 
 var LOGO_URI="data:image/jpeg;base64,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";
 function logoImg(t){return React.createElement("img",{src:LOGO_URI,alt:"PharmaScope",width:t,height:t,style:{width:t,height:t,borderRadius:Math.round(t*0.22),display:"inline-block",flexShrink:0,verticalAlign:"middle"}})}
-var APP_VERSION=(document.querySelector('meta[name="ps-version"]')||{}).content||"v9.100";var DATA_DATE="06/03/2026";
+var APP_VERSION=(document.querySelector('meta[name="ps-version"]')||{}).content||"v10.00";var DATA_DATE="06/03/2026";
 /* ===== NAV ITEMS ===== */
 /* v8.81 : 4e onglet de la barre du bas = l'ecran que vous ouvrez le plus souvent
    (150 dernieres visites, memorisees sur cet appareil). Calcule a l'ouverture de l'appli
@@ -4149,7 +4158,7 @@ ve("semaine")?(pd&&pd.TIPS?React.createElement("div",{style:{background:"linear-
 React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}},
 React.createElement("h3",{style:{fontSize:17,fontWeight:700}},"\u2728 Conseils de la semaine"),
 React.createElement("span",{style:{fontSize:12,opacity:.7}},"Semaine du "+new Date().toLocaleDateString("fr-FR"))),
-tipsBlocks.length?React.createElement("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:12}},
+tipsBlocks.length?React.createElement(GrilleOuCarrousel,{grille:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:12},couleur:"#fff"},
 tipsBlocks.map(function(t,i){
 return React.createElement("div",{key:i,style:{background:"rgba(255,255,255,.15)",backdropFilter:"blur(8px)",borderRadius:12,padding:"14px 16px",border:"1px solid rgba(255,255,255,.2)",position:"relative"}},
 React.createElement("div",{style:{display:"flex",alignItems:"start",gap:10}},
@@ -4180,7 +4189,7 @@ ve("annee")?React.createElement(AnneeEncartAccueil,{pd:pd,setPage:props.setPage}
 /* === A TRAITER CETTE SEMAINE === */
 ve("vigilance")?(React.createElement("div",{style:{background:"linear-gradient(135deg,var(--red-bg),var(--orange-bg))",borderRadius:16,padding:"16px 20px",marginBottom:20,border:"1px solid var(--border)"}},
 React.createElement("h3",{style:{fontSize:15,fontWeight:700,marginBottom:12}},"\ud83d\udea8 Points de vigilance"),
-React.createElement("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:10}},
+React.createElement(GrilleOuCarrousel,{grille:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:10},couleur:"var(--text2)"},
 /* Critical orders */
 (function(){
 var critCount=0;
@@ -6053,6 +6062,52 @@ React.createElement("div",{className:"ps-noprint",style:{display:"flex",gap:10,a
 React.createElement("button",{onClick:enregistrer,disabled:!props.setFiche,style:{padding:"6px 14px",borderRadius:8,background:"var(--accent)",color:"#fff",fontSize:12,fontWeight:600}},"Enregistrer"),
 React.createElement("span",{style:{fontSize:12,color:"var(--text3)"}},etat||"Enregistr\u00e9es dans la fiche d\u00e9l\u00e9gu\u00e9 du labo (visible par l'\u00e9quipe).")))))}
 
+/* ===== v10.00 : CARROUSEL (glisser du doigt, points pleins / vides) =====
+   Sert aux bandeaux colores de l'accueil quand une categorie a plusieurs infos (plusieurs RFA a portee,
+   plusieurs signaux meteo, plusieurs vaccins...), et, sur telephone, aux conseils de la semaine et aux
+   points de vigilance. Defilement natif (scroll-snap) : fluide au doigt ; fleches et points cliquables
+   a la souris. Une seule page : aucun point, rendu identique a avant. */
+function useEcranEtroit(px){
+var f=function(){try{return window.innerWidth<px}catch(e){return false}};
+var s=useState(f);
+useEffect(function(){function g(){s[1](f())}window.addEventListener("resize",g);return function(){window.removeEventListener("resize",g)}},[]);
+return s[0]}
+function Carrousel(props){
+var items=(props.items||[]).filter(function(x){return x});var n=items.length;
+var ref=useRef(null);var iS=useState(0);var idx=iS[0];var setIdx=iS[1];
+var dessous=props.points==="dessous";var col=props.couleur||"#fff";
+function pas(){var el=ref.current;if(!el||!el.children.length)return 0;var a=el.children[0],b=el.children[1];return b?(b.offsetLeft-a.offsetLeft):a.offsetWidth}
+function surDefile(){var el=ref.current;var p=pas();if(!el||!p)return;var i=Math.round(el.scrollLeft/p);if(i<0)i=0;if(i>n-1)i=n-1;setIdx(i)}
+function aller(i){var el=ref.current;var p=pas();if(!el||!p)return;i=Math.max(0,Math.min(n-1,i));try{el.scrollTo({left:i*p,behavior:"smooth"})}catch(e){el.scrollLeft=i*p}}
+var cur=Math.min(idx,Math.max(0,n-1));
+if(n===0)return null;
+if(n===1)return React.createElement("div",{className:"ps-car-un",style:dessous?{marginBottom:0}:null},items[0]);
+var fl=function(sens,txt,lib){var off=sens<0?cur===0:cur===n-1;return React.createElement("button",{className:"ps-car-fl",onClick:function(){aller(cur+sens)},disabled:off,"aria-label":lib,style:{padding:"0 6px",fontSize:18,fontWeight:700,lineHeight:1,color:col,pointerEvents:"auto",alignItems:"center"}},txt)};
+var points=React.createElement("div",{style:dessous?{display:"flex",justifyContent:"center",alignItems:"center",gap:2,marginTop:6}:{position:"absolute",left:0,right:0,bottom:5,display:"flex",justifyContent:"center",alignItems:"center",gap:2,pointerEvents:"none"}},
+fl(-1,"\u2039","Page pr\u00e9c\u00e9dente"),
+items.map(function(x,i){var on=i===cur;
+return React.createElement("button",{key:i,onClick:function(){aller(i)},"aria-label":"Page "+(i+1)+" sur "+n,"aria-current":on?"true":undefined,style:{padding:4,display:"flex",pointerEvents:"auto"}},
+React.createElement("span",{style:{display:"block",width:8,height:8,borderRadius:"50%",boxSizing:"border-box",border:"1.5px solid "+col,background:on?col:"transparent",opacity:on?1:0.8}}))}),
+fl(1,"\u203a","Page suivante"));
+return React.createElement("div",{style:{position:"relative",display:"flow-root",minWidth:0,marginBottom:dessous?0:14}},
+React.createElement("div",{ref:ref,className:"ps-car"+(dessous?" ps-car-dessous":""),onScroll:surDefile,role:"region","aria-roledescription":"carrousel"},
+items.map(function(it,i){return React.createElement("div",{key:i,className:"ps-car-sl"},it)})),
+points)}
+/* Grille sur grand ecran, carrousel sur telephone (les enfants deviennent les pages) */
+function GrilleOuCarrousel(props){
+var etroit=useEcranEtroit(props.seuil||640);var kids=React.Children.toArray(props.children);
+if(!etroit||kids.length<2)return React.createElement("div",{style:props.grille},kids);
+return React.createElement(Carrousel,{items:kids,points:"dessous",couleur:props.couleur||"#fff"})}
+/* Un bandeau colore de l'accueil (une page du carrousel) */
+function bandeauBtn(o){
+return React.createElement("button",{onClick:o.onClick,style:{display:"flex",alignItems:"center",gap:12,width:"100%",textAlign:"left",background:o.fond,color:"#fff",borderRadius:14,padding:o.multi?"12px 14px 24px":"12px 14px",boxShadow:o.multi?"0 2px 6px rgba(0,0,0,.14)":o.ombre}},
+React.createElement("span",{style:{fontSize:o.tIcone||28}},o.icone),
+React.createElement("span",{style:{flex:1,minWidth:0}},React.createElement("span",{style:{display:"block",fontSize:o.tTitre||17,fontWeight:800,lineHeight:o.lh||1.2}},o.titre),React.createElement("span",{style:{display:"block",fontSize:13,opacity:0.92}},o.sous)),
+React.createElement("span",{style:{fontSize:13,fontWeight:700,whiteSpace:"nowrap"}},o.droite))}
+function bandeauxCarrousel(pages,base){
+var multi=pages.length>1;
+return React.createElement(Carrousel,{couleur:"#fff",items:pages.map(function(p){return bandeauBtn(Object.assign({multi:multi},base,p))})})}
+
 /* Bandeau d'accueil : un palier a portee dans les 4 derniers mois du contrat */
 /* v9.75 : labos dont le palier de RFA suivant est a portee (statut "pousser") */
 function rfaAPortee(pd,conds){var out=[];Object.keys(conds||{}).forEach(function(l){if(!conds[l])return;var s=null;try{s=condSuivi(pd,l,conds[l])}catch(e){}
@@ -6071,14 +6126,15 @@ return supaSave("push_remises_vu",{cles:cles,maj:new Date().toISOString()}).then
 var titre=nouv.length>1?"\ud83c\udfaf "+nouv.length+" paliers de RFA \u00e0 port\u00e9e":"\ud83c\udfaf RFA \u00e0 port\u00e9e chez "+rfaNom(x.lab)+" : +"+fmtEur0(x.s.gain);
 var texte=nouv.length>1?nouv.slice(0,3).map(rfaPhraseCourte).join(" \u00b7 "):"Encore "+fmtEur0(p.manque)+" "+(p.base==="ventes"?"de ventes":"d'achats")+" d'ici le "+finPeriodeFr(x.s.per)+" pour passer "+(x.s.atteintProj?"de "+String(x.s.atteintProj.taux).replace(".",",")+" % ":"")+"\u00e0 "+String(p.taux).replace(".",",")+" % de RFA.";
 return pushAppel({action:"alerte",sujet:"remises",titre:titre,texte:texte,page:"remises"})})}).catch(function(e){console.warn("alerte remises:",e)})}
+/* v10.00 : tous les paliers de RFA a portee (les plus pressants d'abord), un par page du carrousel */
+function rfaListeBandeau(pd,conds){var out=[];Object.keys(conds||{}).forEach(function(l){if(!conds[l])return;var s=null;try{s=condSuivi(pd,l,conds[l])}catch(e){}
+if(s&&s.statut==="pousser"&&s.gain>0&&s.prochain)out.push({lab:l,s:s})});
+out.sort(function(a,b){var ua=a.s.moisRest<=4?0:1,ub=b.s.moisRest<=4?0:1;return ua-ub||b.s.gain-a.s.gain});
+return out}
 function BandeauRemises(props){var pd=props.pd;var conds=props.conditions||{};if(!pd||!pd.L)return null;
-var best=null;Object.keys(conds).forEach(function(l){if(!conds[l])return;var s=null;try{s=condSuivi(pd,l,conds[l])}catch(e){}if(s&&s.statut==="pousser"&&s.gain>0&&s.moisRest<=4&&(!best||s.gain>best.s.gain))best={lab:l,s:s}});
-if(!best)return null;
-return React.createElement("button",{onClick:props.onClick,style:{display:"flex",alignItems:"center",gap:12,width:"100%",textAlign:"left",background:"linear-gradient(135deg,#b45309,#d97706)",color:"#fff",borderRadius:14,padding:"12px 14px",marginBottom:14,boxShadow:"0 4px 14px rgba(180,83,9,.22)"}},
-React.createElement("span",{style:{fontSize:28}},"\ud83d\udcb6"),
-React.createElement("span",{style:{flex:1,minWidth:0}},React.createElement("span",{style:{display:"block",fontSize:17,fontWeight:800,lineHeight:1.2}},"+"+fmtEur0((best.s.gain))+" de RFA \u00e0 port\u00e9e chez "+String(best.lab).replace(/ REF$/,"")),
-React.createElement("span",{style:{display:"block",fontSize:13,opacity:0.92}},"il manque "+fmtEur0((best.s.prochain.manque))+" d'ici le "+finPeriodeFr(best.s.per))),
-React.createElement("span",{style:{fontSize:13,fontWeight:700,whiteSpace:"nowrap"}},"Voir \u2192"))}
+var liste=rfaListeBandeau(pd,conds);if(!liste.length)return null;
+return bandeauxCarrousel(liste.map(function(x){return{titre:"+"+fmtEur0(x.s.gain)+" de RFA \u00e0 port\u00e9e chez "+rfaNom(x.lab),sous:"il manque "+fmtEur0(x.s.prochain.manque)+" d'ici le "+finPeriodeFr(x.s.per)}}),
+{onClick:props.onClick,fond:"linear-gradient(135deg,#b45309,#d97706)",ombre:"0 4px 14px rgba(180,83,9,.22)",icone:"\ud83d\udcb6",droite:"Voir \u2192"})}
 
 /* ===== METEO DE LA DEMANDE (v8.82) =====
    Donnees publiques rassemblees par la fonction "meteo-demande" (Supabase) :
@@ -6321,13 +6377,10 @@ React.createElement("button",{onClick:actualiser,disabled:charge,style:{fontSize
 /* Bandeau d'accueil : un signal actif avec des produits courts en stock */
 function BandeauMeteo(props){var data=props.data;if(!data||!props.pd)return null;
 var sig=meteoSignaux(data).filter(function(s){return s.actif});if(!sig.length)return null;
-var s=sig[0];var F=METEO_FAMILLES[s.cle];var prods=meteoProduits(props.pd,s.cle);var courts=prods.filter(function(x){return x.jours!==null&&x.jours<14}).length;
+return bandeauxCarrousel(sig.map(function(s){var F=METEO_FAMILLES[s.cle];var prods=meteoProduits(props.pd,s.cle);var courts=prods.filter(function(x){return x.jours!==null&&x.jours<14}).length;
 var txt=s.type==="epi"?(F.titre+" : "+libStatut(s.a.statut).toLowerCase()+" dans la r\u00e9gion"):(s.type==="pollen"?"Pollens : risque allergique dans les 4 jours":(s.type==="uv"?"UV forts dans les 7 jours":"Fortes chaleurs dans les 7 jours"));
-return React.createElement("button",{onClick:props.onClick,style:{display:"flex",alignItems:"center",gap:12,width:"100%",textAlign:"left",background:"linear-gradient(135deg,#0369a1,#0ea5e9)",color:"#fff",borderRadius:14,padding:"12px 14px",marginBottom:14,boxShadow:"0 4px 14px rgba(3,105,161,.22)"}},
-React.createElement("span",{style:{fontSize:28}},F.icone),
-React.createElement("span",{style:{flex:1,minWidth:0}},React.createElement("span",{style:{display:"block",fontSize:17,fontWeight:800,lineHeight:1.2}},txt),
-React.createElement("span",{style:{display:"block",fontSize:13,opacity:0.92}},courts?(courts+" produit"+(courts>1?"s":"")+" \u00e0 moins de 2 semaines de stock"):"stock suffisant pour l'instant")),
-React.createElement("span",{style:{fontSize:13,fontWeight:700,whiteSpace:"nowrap"}},"\ud83c\udf26 Voir \u2192"))}
+return{icone:F.icone,titre:txt,sous:courts?(courts+" produit"+(courts>1?"s":"")+" \u00e0 moins de 2 semaines de stock"):"stock suffisant pour l'instant"}}),
+{onClick:props.onClick,fond:"linear-gradient(135deg,#0369a1,#0ea5e9)",ombre:"0 4px 14px rgba(3,105,161,.22)",droite:"\ud83c\udf26 Voir \u2192"})}
 
 function ConditionsLabo(props){
 var lab=props.lab;var pd=props.pd;var cond=props.cond||{paliers:[{type:"achats_eur",seuil:0,taux:0}]};
@@ -13148,10 +13201,11 @@ return hero}
 /* bandeau compact pour l'accueil */
 function BandeauCulottes(props){
 var obj=culObjectif(props.cfg);var su=culSuivi(props.ext||culExtraire(props.pd),obj.h.mots,culCodes(props.cfg),obj.h);var me=culMoisEnCours(su,obj);var hu=culHumeur(me.q,me.attendu,me.cible);
-return React.createElement("button",{onClick:props.onClick,style:{display:"flex",alignItems:"center",gap:12,width:"100%",textAlign:"left",background:"linear-gradient(135deg,#be185d,#7c3aed)",color:"#fff",borderRadius:14,padding:"12px 14px",marginBottom:14,boxShadow:"0 4px 14px rgba(190,24,93,.22)"}},
-React.createElement("span",{style:{fontSize:30}},hu[0]),
-React.createElement("span",{style:{flex:1,minWidth:0}},React.createElement("span",{style:{display:"block",fontSize:20,fontWeight:800,lineHeight:1.15}},me.q+" / "+me.cible+" culottes"),React.createElement("span",{style:{display:"block",fontSize:13,opacity:0.92}},"objectif de "+me.lib+" \u00b7 culottes menstruelles")),
-React.createElement("span",{style:{fontSize:13,fontWeight:700,whiteSpace:"nowrap"}},"\ud83e\ude72 Voir \u2192"))}
+var pages=[{icone:hu[0],tIcone:30,titre:me.q+" / "+me.cible+" culottes",tTitre:20,lh:1.15,sous:"objectif de "+me.lib+" \u00b7 culottes menstruelles"}];
+/* v10.00 : 2e page = cumul de l'annee en cours */
+var an=aujIso().slice(0,4);var qAn=0;if(su&&su.mois)su.mois.forEach(function(m){if(String(m.mk).slice(0,4)===an)qAn+=m.q});
+if(qAn>0&&obj.an>0)pages.push({icone:"\ud83d\udcc5",tIcone:28,titre:qAn+" / "+obj.an+" culottes",tTitre:20,lh:1.15,sous:"objectif de l'ann\u00e9e "+an+" \u00b7 culottes menstruelles"});
+return bandeauxCarrousel(pages,{onClick:props.onClick,fond:"linear-gradient(135deg,#be185d,#7c3aed)",ombre:"0 4px 14px rgba(190,24,93,.22)",droite:"\ud83e\ude72 Voir \u2192"})}
 
 
 /* ===== POTENTIELS (v8.92) =====
@@ -15625,15 +15679,17 @@ return React.createElement("input",{value:v,placeholder:"ex. 10000014",onChange:
 
 function BandeauCampagne(props){
 var C=campCfg(props.cfg);var auj=aujIso();if(auj>isoPlusJours(C.fin,14))return null;
-var avant=auj<C.debut;var j=tdgDayNum(C.debut)-tdgDayNum(auj);
-var txt,sous;
-if(avant){txt=j===0?"C'est aujourd'hui !":"J-"+j;sous="avant le d\u00e9but de la campagne grippe ("+tdgFr(C.debut).slice(0,5)+")"}
-else{var CS=props.cs;var fin=auj<C.fin?auj:C.fin;var r=campCompter(CS,C,C.debut,fin);var n=Math.round(r.cats.grippe.info-r.cats.grippe.coll);var oo=campObjectifs(CS,C);var t=oo.obj.grippe||0;
-txt=n+" vaccin"+(n>1?"s":"")+" grippe d\u00e9livr\u00e9"+(n>1?"s":"");sous=t?Math.round(n/t*100)+" % de l'objectif grippe de la saison":"depuis le d\u00e9but de la campagne"}
-return React.createElement("button",{onClick:function(){if(props.setPage)props.setPage("vaccins")},style:{display:"flex",alignItems:"center",gap:12,width:"100%",textAlign:"left",background:"linear-gradient(135deg,#0f766e,#1e3a8a)",color:"#fff",borderRadius:14,padding:"12px 14px",marginBottom:14,boxShadow:"0 4px 14px rgba(15,118,110,.22)"}},
-React.createElement("span",{style:{fontSize:30}},"\ud83d\ude80"),
-React.createElement("span",{style:{flex:1,minWidth:0}},React.createElement("span",{style:{display:"block",fontSize:22,fontWeight:800,lineHeight:1.1}},txt),React.createElement("span",{style:{display:"block",fontSize:13,opacity:0.92}},sous)),
-React.createElement("span",{style:{fontSize:13,fontWeight:700,whiteSpace:"nowrap"}},"\ud83d\udc89 Voir \u2192"))}
+var avant=auj<C.debut;var j=tdgDayNum(C.debut)-tdgDayNum(auj);var CS=props.cs;
+var pages=[];var vs=function(n){return n>1?"s":""};
+var rS=null;
+if(avant){pages.push({icone:"\ud83d\ude80",tIcone:30,tTitre:22,lh:1.1,titre:j===0?"C'est aujourd'hui !":"J-"+j,sous:"avant le d\u00e9but de la campagne grippe ("+tdgFr(C.debut).slice(0,5)+")"})}
+else{var fin=auj<C.fin?auj:C.fin;rS=campCompter(CS,C,C.debut,fin);var n=Math.round(rS.cats.grippe.info-rS.cats.grippe.coll);var oo=campObjectifs(CS,C);var t=oo.obj.grippe||0;
+pages.push({icone:"\ud83d\ude80",tIcone:30,tTitre:22,lh:1.1,titre:n+" vaccin"+vs(n)+" grippe d\u00e9livr\u00e9"+vs(n),sous:t?Math.round(n/t*100)+" % de l'objectif grippe de la saison":"depuis le d\u00e9but de la campagne"})}
+/* v10.00 : pages suivantes = Covid (saison) puis les autres vaccins et TROD (depuis le 1er janvier), s'il y en a */
+var dernJour=CS&&CS.cov&&CS.cov[1]?CS.cov[1]:auj;var finA=dernJour<auj?dernJour:auj;var rA=campCompter(CS,C,finA.slice(0,4)+"-01-01",finA);
+CAMP_CATS.forEach(function(c){if(c.k==="grippe")return;var src=c.annee?rA:rS;if(!src)return;var q=Math.round(src.cats[c.k].n);if(q<=0)return;
+pages.push({icone:c.ico,tIcone:30,tTitre:22,lh:1.1,titre:c.trod?(q+" "+c.nom):(q+" vaccin"+vs(q)+" "+(c.k==="dtcp"?c.nom:c.nom.toLowerCase())+" d\u00e9livr\u00e9"+vs(q)),sous:c.annee?"depuis le 1er janvier":"depuis le d\u00e9but de la campagne"})});
+return bandeauxCarrousel(pages,{onClick:function(){if(props.setPage)props.setPage("vaccins")},fond:"linear-gradient(135deg,#0f766e,#1e3a8a)",ombre:"0 4px 14px rgba(15,118,110,.22)",droite:"\ud83d\udc89 Voir \u2192"})}
 
 function AppEquipe(props){
 var auth=props.auth;
